@@ -31,6 +31,7 @@ When releasing a new version, update the following files:
 2. Commit: `git commit -m "chore: bump version to v0.x.x"`
 3. Push: `git push origin main`
 4. Build and push Docker image: `make docker-buildx` (or `make docker-build docker-push`)
+   - `make docker-buildx` exits 0 even when the build or push fails: the recipes prefix `buildx build --push` with `-`. Before step 5, run `docker buildx imagetools inspect <image>:v0.x.x` and the same for `:latest`, and confirm every platform in the Makefile's `PLATFORMS`. The two tags are built separately, so different digests are expected. (Learned 2026-09-30.)
 5. Create and push tag: `git tag v0.x.x && git push origin v0.x.x`
 6. Workflows triggered automatically:
    - `release.yml` - Creates GitHub Release with git-cliff changelog

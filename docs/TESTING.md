@@ -37,6 +37,8 @@ The script will:
 
 ## 3. Helm Chart Test (Automated)
 
+> **Use a throwaway cluster.** `make test-integration` (§2) and `make test-helm` act on the current kube context, and `hack/test-helm.sh` deletes the `namespacesyncs.sync.nsync.dev` CRD and the `k8s-namespace-sync-system` namespace before it installs. Give a kind cluster its own kubeconfig: `kind create cluster --name <n> --kubeconfig <file>`, check that `KUBECONFIG=<file> kubectl config current-context` prints `kind-<n>`, run `KUBECONFIG=<file> bash hack/test-helm.sh`, then `kind delete cluster --name <n> --kubeconfig <file>`. Both scripts deploy the published image (`IMG`, `pullPolicy=Always`), so they test chart and manifest changes only; unreleased controller code is covered by `make test-e2e` and envtest. (Learned 2026-09-30.)
+
 Run Helm chart tests (lint, template, install, sync tests, uninstall):
 
 ```bash
